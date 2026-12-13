@@ -4,14 +4,14 @@ Only the pure functions are tested, so these never touch the internet.
 Run with: pytest -v
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from ssl_check import clean_hostname, days_until, get_status, main
 
 # A fixed "now" so the date tests give the same result every time they run
-NOW = datetime(2024, 1, 1, tzinfo=timezone.utc)
+NOW = datetime(2024, 1, 1, tzinfo=UTC)
 
 
 # --- clean_hostname --------------------------------------------------------
