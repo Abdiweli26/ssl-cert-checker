@@ -4,14 +4,14 @@ Only the pure functions are tested, so these never touch the internet.
 Run with: pytest -v
 """
 
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from ssl_check import clean_hostname, days_until, get_status, main
 
 # A fixed "now" so the date tests give the same result every time they run
-NOW = datetime(2024, 1, 1, tzinfo=UTC)
+NOW = datetime(2024, 1, 1, tzinfo=timezone.utc)
 
 
 # --- clean_hostname --------------------------------------------------------
@@ -95,5 +95,4 @@ def test_main_exits_when_no_url_given():
     with pytest.raises(SystemExit) as exit_info:
         main([])
     assert exit_info.value.code != 0
-
     

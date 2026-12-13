@@ -9,7 +9,7 @@ import argparse
 import socket
 import ssl
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 WARNING_DAYS = 30  # certificates expiring within this many days get "Warning"
@@ -48,7 +48,7 @@ def clean_hostname(raw_url):
 def days_until(expiry, now=None):
     """Whole days from now until the expiry date (negative once it has passed)."""
     if now is None:
-        now = datetime.now(UTC)
+        now = datetime.now(timezone.utc)
     return (expiry - now).days
 
 
@@ -80,7 +80,7 @@ def get_expiry_date(hostname):
 
     # cert["notAfter"] looks like 'Mar  3 12:00:00 2027 GMT'
     timestamp = ssl.cert_time_to_seconds(cert["notAfter"])
-    return datetime.fromtimestamp(timestamp, tz=UTC)
+    return datetime.fromtimestamp(timestamp, tz=timezone.utc)
 
 
 def check_certificate(hostname):
