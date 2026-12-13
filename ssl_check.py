@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-WARNING_DAYS = 20  # certificates expiring within this many days get "Warning"
+WARNING_DAYS = 30  # certificates expiring within this many days get "Warning"
 TIMEOUT_SECONDS = 5  # how long to wait for the server before giving up
 PORT = 443  # the standard HTTPS port
 
